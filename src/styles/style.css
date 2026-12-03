@@ -22,7 +22,7 @@
 }
 
 body {
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Open Sans', 'Open Sans Fallback', sans-serif;
   color: var(--dark-text);
   line-height: 1.6;
   background-color: var(--white);
@@ -30,7 +30,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
   font-weight: 700;
   line-height: 1.2;
   color: var(--dark-text);

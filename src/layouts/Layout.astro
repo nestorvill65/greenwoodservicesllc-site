@@ -10,6 +10,56 @@ interface Props {
 const { title, description } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalURL = new URL(Astro.url.pathname, "https://www.greenwoodservicesllc.com");
+const fallbackFontStyles = `
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 104.79%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial');
+  font-style: normal;
+  font-weight: 500;
+  size-adjust: 103.45%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 600;
+  size-adjust: 100.81%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 106.98%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 800;
+  size-adjust: 91.63%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 108.91%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 800;
+  size-adjust: 96.14%;
+}`;
 ---
 
 <!DOCTYPE html>
@@ -18,7 +68,11 @@ const canonicalURL = new URL(Astro.url.pathname, "https://www.greenwoodservicesl
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preload" as="image" href="/kitchen-bg.webp" fetchpriority="high" />
-  <style is:global set:html={globalStyles + '\n' + siteStyles}></style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <style is:global set:html={globalStyles + '\n' + siteStyles + '\n' + fallbackFontStyles}></style>
   
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -33,11 +87,7 @@ const canonicalURL = new URL(Astro.url.pathname, "https://www.greenwoodservicesl
   <meta property="og:type" content="website" />
 
   <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" /></noscript>
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
 
   <!-- Schema Local Business -->
