@@ -1,6 +1,6 @@
 ﻿---
-import '../styles/global.css';
-import '../styles/style.css';
+import globalStyles from '../styles/global.css?inline';
+import siteStyles from '../styles/style.css?inline';
 
 interface Props {
   title: string;
@@ -18,6 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, "https://www.greenwoodservicesl
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preload" as="image" href="/kitchen-bg.webp" fetchpriority="high" />
+  <style is:global set:html={globalStyles + '\n' + siteStyles}></style>
   
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -34,8 +35,10 @@ const canonicalURL = new URL(Astro.url.pathname, "https://www.greenwoodservicesl
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;800&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
 
   <!-- Schema Local Business -->
   <script type="application/ld+json">
