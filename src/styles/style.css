@@ -159,7 +159,7 @@ header {
 
 /* --- HERO SECTION --- */
 .hero {
-  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)), url('/kitchen-bg.png') no-repeat center center / cover;
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)), url('/kitchen-bg.webp') no-repeat center center / cover;
   min-height: 85vh;
   display: flex;
   align-items: center;
